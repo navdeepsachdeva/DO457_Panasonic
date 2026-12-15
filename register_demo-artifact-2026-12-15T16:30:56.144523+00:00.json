@@ -1,0 +1,518 @@
+{
+    "plays": [
+        {
+            "__play_name": "Register Demo Playbook",
+            "name": "Register Demo Playbook",
+            "pattern": "iosxe1.lab.example.com",
+            "play": "Register Demo Playbook",
+            "play_pattern": "iosxe1.lab.example.com",
+            "play_uuid": "12b691ef-1dc0-264a-abbd-00000000000e",
+            "playbook": "/home/student/panasonic/register_demo.yml",
+            "playbook_uuid": "407f4ccf-d8e9-4c57-a75b-bcd88cdd2da9",
+            "tasks": [
+                {
+                    "__changed": false,
+                    "__duration": "2s",
+                    "__host": "iosxe1.lab.example.com",
+                    "__number": 0,
+                    "__result": "Ok",
+                    "__task": "Change Description for GE1",
+                    "__task_action": "cisco.ios.ios_interfaces",
+                    "duration": 2.09366,
+                    "end": "2026-12-15T16:30:54.073725+00:00",
+                    "event_loop": null,
+                    "host": "iosxe1.lab.example.com",
+                    "play": "Register Demo Playbook",
+                    "play_pattern": "iosxe1.lab.example.com",
+                    "play_uuid": "12b691ef-1dc0-264a-abbd-00000000000e",
+                    "playbook": "/home/student/panasonic/register_demo.yml",
+                    "playbook_uuid": "407f4ccf-d8e9-4c57-a75b-bcd88cdd2da9",
+                    "remote_addr": "iosxe1.lab.example.com",
+                    "res": {
+                        "_ansible_no_log": false,
+                        "before": [
+                            {
+                                "description": "Hello Class Day2 M",
+                                "enabled": true,
+                                "name": "GigabitEthernet1"
+                            },
+                            {
+                                "description": "Hello Hassan Day 2",
+                                "enabled": false,
+                                "name": "GigabitEthernet2"
+                            }
+                        ],
+                        "changed": false,
+                        "commands": [],
+                        "invocation": {
+                            "module_args": {
+                                "config": [
+                                    {
+                                        "description": "Hello Class Day2 M",
+                                        "duplex": null,
+                                        "enabled": null,
+                                        "logging": null,
+                                        "mac_address": null,
+                                        "mode": null,
+                                        "mtu": null,
+                                        "name": "GigabitEthernet1",
+                                        "service_policy": null,
+                                        "snmp": null,
+                                        "speed": null,
+                                        "template": null
+                                    }
+                                ],
+                                "running_config": null,
+                                "state": "merged"
+                            }
+                        }
+                    },
+                    "resolved_action": "cisco.ios.ios_interfaces",
+                    "start": "2026-12-15T16:30:51.980065+00:00",
+                    "task": "Change Description for GE1",
+                    "task_action": "cisco.ios.ios_interfaces",
+                    "task_args": "",
+                    "task_path": "/home/student/panasonic/register_demo.yml:5",
+                    "task_uuid": "12b691ef-1dc0-264a-abbd-000000000010",
+                    "uuid": "d3622891-7244-49c6-8b16-e4f93cf95509"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "iosxe1.lab.example.com",
+                    "__number": 1,
+                    "__result": "Ok",
+                    "__task": "Print the previpus task output",
+                    "__task_action": "ansible.builtin.debug",
+                    "duration": 0.067739,
+                    "end": "2026-12-15T16:30:54.148336+00:00",
+                    "event_loop": null,
+                    "host": "iosxe1.lab.example.com",
+                    "play": "Register Demo Playbook",
+                    "play_pattern": "iosxe1.lab.example.com",
+                    "play_uuid": "12b691ef-1dc0-264a-abbd-00000000000e",
+                    "playbook": "/home/student/panasonic/register_demo.yml",
+                    "playbook_uuid": "407f4ccf-d8e9-4c57-a75b-bcd88cdd2da9",
+                    "remote_addr": "iosxe1.lab.example.com",
+                    "res": {
+                        "_ansible_no_log": false,
+                        "_ansible_verbose_always": true,
+                        "changed": false,
+                        "msg": {
+                            "before": [
+                                {
+                                    "description": "Hello Class Day2 M",
+                                    "enabled": true,
+                                    "name": "GigabitEthernet1"
+                                },
+                                {
+                                    "description": "Hello Hassan Day 2",
+                                    "enabled": false,
+                                    "name": "GigabitEthernet2"
+                                }
+                            ],
+                            "changed": false,
+                            "commands": [],
+                            "failed": false
+                        }
+                    },
+                    "resolved_action": "ansible.builtin.debug",
+                    "start": "2026-12-15T16:30:54.080597+00:00",
+                    "task": "Print the previpus task output",
+                    "task_action": "ansible.builtin.debug",
+                    "task_args": "",
+                    "task_path": "/home/student/panasonic/register_demo.yml:12",
+                    "task_uuid": "12b691ef-1dc0-264a-abbd-000000000011",
+                    "uuid": "41aa6dcd-fd8e-4df0-9c4a-fd5365052a8f"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "iosxe1.lab.example.com",
+                    "__number": 2,
+                    "__result": "Skipped",
+                    "__task": "Save running configuration",
+                    "__task_action": "cisco.ios.ios_config",
+                    "duration": 0.016759,
+                    "end": "2026-12-15T16:30:54.172322+00:00",
+                    "event_loop": null,
+                    "host": "iosxe1.lab.example.com",
+                    "play": "Register Demo Playbook",
+                    "play_pattern": "iosxe1.lab.example.com",
+                    "play_uuid": "12b691ef-1dc0-264a-abbd-00000000000e",
+                    "playbook": "/home/student/panasonic/register_demo.yml",
+                    "playbook_uuid": "407f4ccf-d8e9-4c57-a75b-bcd88cdd2da9",
+                    "remote_addr": "iosxe1.lab.example.com",
+                    "resolved_action": "cisco.ios.ios_config",
+                    "start": "2026-12-15T16:30:54.155563+00:00",
+                    "task": "Save running configuration",
+                    "task_action": "cisco.ios.ios_config",
+                    "task_args": "",
+                    "task_path": "/home/student/panasonic/register_demo.yml:22",
+                    "task_uuid": "12b691ef-1dc0-264a-abbd-000000000012",
+                    "uuid": "57b0fb9d-4665-41c8-b541-8d44e0dbf4e0"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "1s",
+                    "__host": "iosxe1.lab.example.com",
+                    "__number": 3,
+                    "__result": "Ok",
+                    "__task": "Gather IOS vlan",
+                    "__task_action": "cisco.ios.ios_vlans",
+                    "duration": 1.37173,
+                    "end": "2026-12-15T16:30:55.548521+00:00",
+                    "event_loop": null,
+                    "host": "iosxe1.lab.example.com",
+                    "play": "Register Demo Playbook",
+                    "play_pattern": "iosxe1.lab.example.com",
+                    "play_uuid": "12b691ef-1dc0-264a-abbd-00000000000e",
+                    "playbook": "/home/student/panasonic/register_demo.yml",
+                    "playbook_uuid": "407f4ccf-d8e9-4c57-a75b-bcd88cdd2da9",
+                    "remote_addr": "iosxe1.lab.example.com",
+                    "res": {
+                        "_ansible_no_log": false,
+                        "changed": false,
+                        "gathered": [
+                            {
+                                "mtu": 1500,
+                                "name": "default",
+                                "shutdown": "disabled",
+                                "state": "active",
+                                "vlan_id": 1
+                            },
+                            {
+                                "mtu": 1500,
+                                "name": "fddi-default",
+                                "shutdown": "enabled",
+                                "state": "active",
+                                "vlan_id": 1002
+                            },
+                            {
+                                "mtu": 1500,
+                                "name": "token-ring-default",
+                                "shutdown": "enabled",
+                                "state": "active",
+                                "vlan_id": 1003
+                            },
+                            {
+                                "mtu": 1500,
+                                "name": "fddinet-default",
+                                "shutdown": "enabled",
+                                "state": "active",
+                                "vlan_id": 1004
+                            },
+                            {
+                                "mtu": 1500,
+                                "name": "trnet-default",
+                                "shutdown": "enabled",
+                                "state": "active",
+                                "vlan_id": 1005
+                            }
+                        ],
+                        "invocation": {
+                            "module_args": {
+                                "config": null,
+                                "running_config": null,
+                                "state": "gathered"
+                            }
+                        }
+                    },
+                    "resolved_action": "cisco.ios.ios_vlans",
+                    "start": "2026-12-15T16:30:54.176791+00:00",
+                    "task": "Gather IOS vlan",
+                    "task_action": "cisco.ios.ios_vlans",
+                    "task_args": "",
+                    "task_path": "/home/student/panasonic/register_demo.yml:31",
+                    "task_uuid": "12b691ef-1dc0-264a-abbd-000000000013",
+                    "uuid": "32ef373d-d27e-48b5-b163-35cf093e75ef"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "iosxe1.lab.example.com",
+                    "__number": 4,
+                    "__result": "Ok",
+                    "__task": "Show the vlan data",
+                    "__task_action": "ansible.builtin.debug",
+                    "duration": 0.07006,
+                    "end": "2026-12-15T16:30:55.624707+00:00",
+                    "event_loop": null,
+                    "host": "iosxe1.lab.example.com",
+                    "play": "Register Demo Playbook",
+                    "play_pattern": "iosxe1.lab.example.com",
+                    "play_uuid": "12b691ef-1dc0-264a-abbd-00000000000e",
+                    "playbook": "/home/student/panasonic/register_demo.yml",
+                    "playbook_uuid": "407f4ccf-d8e9-4c57-a75b-bcd88cdd2da9",
+                    "remote_addr": "iosxe1.lab.example.com",
+                    "res": {
+                        "_ansible_no_log": false,
+                        "_ansible_verbose_always": true,
+                        "changed": false,
+                        "vlans_bill.gathered": [
+                            {
+                                "mtu": 1500,
+                                "name": "default",
+                                "shutdown": "disabled",
+                                "state": "active",
+                                "vlan_id": 1
+                            },
+                            {
+                                "mtu": 1500,
+                                "name": "fddi-default",
+                                "shutdown": "enabled",
+                                "state": "active",
+                                "vlan_id": 1002
+                            },
+                            {
+                                "mtu": 1500,
+                                "name": "token-ring-default",
+                                "shutdown": "enabled",
+                                "state": "active",
+                                "vlan_id": 1003
+                            },
+                            {
+                                "mtu": 1500,
+                                "name": "fddinet-default",
+                                "shutdown": "enabled",
+                                "state": "active",
+                                "vlan_id": 1004
+                            },
+                            {
+                                "mtu": 1500,
+                                "name": "trnet-default",
+                                "shutdown": "enabled",
+                                "state": "active",
+                                "vlan_id": 1005
+                            }
+                        ]
+                    },
+                    "resolved_action": "ansible.builtin.debug",
+                    "start": "2026-12-15T16:30:55.554647+00:00",
+                    "task": "Show the vlan data",
+                    "task_action": "ansible.builtin.debug",
+                    "task_args": "",
+                    "task_path": "/home/student/panasonic/register_demo.yml:37",
+                    "task_uuid": "12b691ef-1dc0-264a-abbd-000000000014",
+                    "uuid": "12c63e2f-d133-4567-a668-0b0b56a96779"
+                }
+            ],
+            "uuid": "12b691ef-1dc0-264a-abbd-00000000000e"
+        }
+    ],
+    "settings_entries": {
+        "ansible-navigator": {
+            "ansible": {
+                "config": {
+                    "help": false,
+                    "path": "/home/student/panasonic/ansible.cfg"
+                },
+                "doc": {
+                    "help": false,
+                    "plugin": {
+                        "type": "module"
+                    }
+                },
+                "inventory": {
+                    "entries": [
+                        "/home/student/panasonic/mario_inventory"
+                    ],
+                    "help": false
+                },
+                "playbook": {
+                    "help": false,
+                    "path": "/home/student/panasonic/register_demo.yml"
+                }
+            },
+            "ansible-builder": {
+                "help": false,
+                "workdir": "/home/student/panasonic"
+            },
+            "ansible-runner": {
+                "job-events": false
+            },
+            "app": "run",
+            "collection-doc-cache-path": "/home/student/.cache/ansible-navigator/collection_doc_cache.db",
+            "color": {
+                "enable": true,
+                "osc4": true
+            },
+            "editor": {
+                "command": "vi +{line_number} {filename}",
+                "console": true
+            },
+            "enable-prompts": false,
+            "exec": {
+                "command": "/bin/bash",
+                "shell": true
+            },
+            "execution-environment": {
+                "container-engine": "podman",
+                "enabled": true,
+                "image": "aap.lab.example.com/eric-panasonic:latest",
+                "pull": {
+                    "policy": "missing"
+                }
+            },
+            "format": "yaml",
+            "images": {
+                "details": [
+                    "everything"
+                ]
+            },
+            "logging": {
+                "append": true,
+                "file": "/home/student/panasonic/ansible-navigator.log",
+                "level": "warning"
+            },
+            "mode": "stdout",
+            "playbook-artifact": {
+                "enable": true,
+                "save-as": "{playbook_dir}/{playbook_name}-artifact-{time_stamp}.json"
+            },
+            "settings": {
+                "effective": false,
+                "sample": false,
+                "schema": "json",
+                "sources": false
+            },
+            "time-zone": "UTC"
+        }
+    },
+    "settings_sources": {
+        "ansible-navigator.ansible-builder.help": "Defaults",
+        "ansible-navigator.ansible-builder.workdir": "Defaults",
+        "ansible-navigator.ansible-lint.config": "Not set",
+        "ansible-navigator.ansible-lint.lintables": "Not set",
+        "ansible-navigator.ansible-runner.artifact-dir": "Not set",
+        "ansible-navigator.ansible-runner.job-events": "Defaults",
+        "ansible-navigator.ansible-runner.rotate-artifacts-count": "Not set",
+        "ansible-navigator.ansible-runner.timeout": "Not set",
+        "ansible-navigator.ansible.cmdline": "Not set",
+        "ansible-navigator.ansible.config.help": "Settings file",
+        "ansible-navigator.ansible.config.path": "Settings file",
+        "ansible-navigator.ansible.doc.help": "Defaults",
+        "ansible-navigator.ansible.doc.plugin.name": "Not set",
+        "ansible-navigator.ansible.doc.plugin.type": "Defaults",
+        "ansible-navigator.ansible.inventory.entries": "Settings file",
+        "ansible-navigator.ansible.inventory.help": "Settings file",
+        "ansible-navigator.ansible.playbook.help": "Settings file",
+        "ansible-navigator.ansible.playbook.path": "Command line",
+        "ansible-navigator.app": "Command line",
+        "ansible-navigator.collection-doc-cache-path": "Defaults",
+        "ansible-navigator.color.enable": "Defaults",
+        "ansible-navigator.color.osc4": "Defaults",
+        "ansible-navigator.editor.command": "Settings file",
+        "ansible-navigator.editor.console": "Settings file",
+        "ansible-navigator.enable-prompts": "Defaults",
+        "ansible-navigator.exec.command": "Defaults",
+        "ansible-navigator.exec.shell": "Defaults",
+        "ansible-navigator.execution-environment.container-engine": "Settings file",
+        "ansible-navigator.execution-environment.container-options": "Not set",
+        "ansible-navigator.execution-environment.enabled": "Settings file",
+        "ansible-navigator.execution-environment.environment-variables.pass": "Not set",
+        "ansible-navigator.execution-environment.environment-variables.set": "Not set",
+        "ansible-navigator.execution-environment.image": "Settings file",
+        "ansible-navigator.execution-environment.pull.arguments": "Not set",
+        "ansible-navigator.execution-environment.pull.policy": "Settings file",
+        "ansible-navigator.execution-environment.volume-mounts": "Not set",
+        "ansible-navigator.format": "Settings file",
+        "ansible-navigator.images.details": "Defaults",
+        "ansible-navigator.inventory-columns": "Not set",
+        "ansible-navigator.logging.append": "Settings file",
+        "ansible-navigator.logging.file": "Settings file",
+        "ansible-navigator.logging.level": "Settings file",
+        "ansible-navigator.mode": "Settings file",
+        "ansible-navigator.playbook-artifact.enable": "Command line",
+        "ansible-navigator.playbook-artifact.replay": "Not set",
+        "ansible-navigator.playbook-artifact.save-as": "Settings file",
+        "ansible-navigator.settings.effective": "Defaults",
+        "ansible-navigator.settings.sample": "Defaults",
+        "ansible-navigator.settings.schema": "Defaults",
+        "ansible-navigator.settings.sources": "Defaults",
+        "ansible-navigator.time-zone": "Defaults",
+        "settings_file_path": "/home/student/panasonic/ansible-navigator.yml",
+        "settings_file_source": "Search path"
+    },
+    "status": "successful",
+    "status_color": 10,
+    "stdout": [
+        "",
+        "PLAY [Register Demo Playbook] **************************************************",
+        "",
+        "TASK [Change Description for GE1] **********************************************",
+        "\u001b[0;32mok: [iosxe1.lab.example.com]\u001b[0m",
+        "",
+        "TASK [Print the previpus task output] ******************************************",
+        "\u001b[0;32mok: [iosxe1.lab.example.com] => {\u001b[0m",
+        "\u001b[0;32m    \"msg\": {\u001b[0m",
+        "\u001b[0;32m        \"before\": [\u001b[0m",
+        "\u001b[0;32m            {\u001b[0m",
+        "\u001b[0;32m                \"description\": \"Hello Class Day2 M\",\u001b[0m",
+        "\u001b[0;32m                \"enabled\": true,\u001b[0m",
+        "\u001b[0;32m                \"name\": \"GigabitEthernet1\"\u001b[0m",
+        "\u001b[0;32m            },\u001b[0m",
+        "\u001b[0;32m            {\u001b[0m",
+        "\u001b[0;32m                \"description\": \"Hello Hassan Day 2\",\u001b[0m",
+        "\u001b[0;32m                \"enabled\": false,\u001b[0m",
+        "\u001b[0;32m                \"name\": \"GigabitEthernet2\"\u001b[0m",
+        "\u001b[0;32m            }\u001b[0m",
+        "\u001b[0;32m        ],\u001b[0m",
+        "\u001b[0;32m        \"changed\": false,\u001b[0m",
+        "\u001b[0;32m        \"commands\": [],\u001b[0m",
+        "\u001b[0;32m        \"failed\": false\u001b[0m",
+        "\u001b[0;32m    }\u001b[0m",
+        "\u001b[0;32m}\u001b[0m",
+        "",
+        "TASK [Save running configuration] **********************************************",
+        "\u001b[0;36mskipping: [iosxe1.lab.example.com]\u001b[0m",
+        "",
+        "TASK [Gather IOS vlan] *********************************************************",
+        "\u001b[0;32mok: [iosxe1.lab.example.com]\u001b[0m",
+        "",
+        "TASK [Show the vlan data] ******************************************************",
+        "\u001b[0;32mok: [iosxe1.lab.example.com] => {\u001b[0m",
+        "\u001b[0;32m    \"vlans_bill.gathered\": [\u001b[0m",
+        "\u001b[0;32m        {\u001b[0m",
+        "\u001b[0;32m            \"mtu\": 1500,\u001b[0m",
+        "\u001b[0;32m            \"name\": \"default\",\u001b[0m",
+        "\u001b[0;32m            \"shutdown\": \"disabled\",\u001b[0m",
+        "\u001b[0;32m            \"state\": \"active\",\u001b[0m",
+        "\u001b[0;32m            \"vlan_id\": 1\u001b[0m",
+        "\u001b[0;32m        },\u001b[0m",
+        "\u001b[0;32m        {\u001b[0m",
+        "\u001b[0;32m            \"mtu\": 1500,\u001b[0m",
+        "\u001b[0;32m            \"name\": \"fddi-default\",\u001b[0m",
+        "\u001b[0;32m            \"shutdown\": \"enabled\",\u001b[0m",
+        "\u001b[0;32m            \"state\": \"active\",\u001b[0m",
+        "\u001b[0;32m            \"vlan_id\": 1002\u001b[0m",
+        "\u001b[0;32m        },\u001b[0m",
+        "\u001b[0;32m        {\u001b[0m",
+        "\u001b[0;32m            \"mtu\": 1500,\u001b[0m",
+        "\u001b[0;32m            \"name\": \"token-ring-default\",\u001b[0m",
+        "\u001b[0;32m            \"shutdown\": \"enabled\",\u001b[0m",
+        "\u001b[0;32m            \"state\": \"active\",\u001b[0m",
+        "\u001b[0;32m            \"vlan_id\": 1003\u001b[0m",
+        "\u001b[0;32m        },\u001b[0m",
+        "\u001b[0;32m        {\u001b[0m",
+        "\u001b[0;32m            \"mtu\": 1500,\u001b[0m",
+        "\u001b[0;32m            \"name\": \"fddinet-default\",\u001b[0m",
+        "\u001b[0;32m            \"shutdown\": \"enabled\",\u001b[0m",
+        "\u001b[0;32m            \"state\": \"active\",\u001b[0m",
+        "\u001b[0;32m            \"vlan_id\": 1004\u001b[0m",
+        "\u001b[0;32m        },\u001b[0m",
+        "\u001b[0;32m        {\u001b[0m",
+        "\u001b[0;32m            \"mtu\": 1500,\u001b[0m",
+        "\u001b[0;32m            \"name\": \"trnet-default\",\u001b[0m",
+        "\u001b[0;32m            \"shutdown\": \"enabled\",\u001b[0m",
+        "\u001b[0;32m            \"state\": \"active\",\u001b[0m",
+        "\u001b[0;32m            \"vlan_id\": 1005\u001b[0m",
+        "\u001b[0;32m        }\u001b[0m",
+        "\u001b[0;32m    ]\u001b[0m",
+        "\u001b[0;32m}\u001b[0m",
+        "",
+        "PLAY RECAP *********************************************************************",
+        "\u001b[0;32miosxe1.lab.example.com\u001b[0m     : \u001b[0;32mok=4   \u001b[0m changed=0    unreachable=0    failed=0    \u001b[0;36mskipped=1   \u001b[0m rescued=0    ignored=0   "
+    ],
+    "version": "2.0.0"
+}

@@ -1,0 +1,16 @@
+plugin: cisco.aci.aci_inventory_system
+host: 192.168.1.90
+username: admin
+password: PASSWORD
+validate_certs: false
+  
+Cisco documents retrieving ISE
+Network Device records using:
+
+name: Get network devices from Cisco ISE
+hosts: ise_servers
+gather_facts: false
+
+tasks:
+
+name: Retrieve ISE network devices cisco.ise.network_device_info: ise_hostname: "{{ ise_hostname }}" ise_username: "{{ ise_username }}" ise_password: "{{ ise_password }}" ise_verify: true

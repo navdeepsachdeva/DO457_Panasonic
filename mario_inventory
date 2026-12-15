@@ -1,0 +1,40 @@
+# INI Format for Inventory #
+
+
+aap.lab.example.com
+
+[arista]
+arista1.lab.example.com ansible_connection=ansible.netcommon.network_cli ansible_network_os=arista.eos.eos
+arista2.lab.example.com
+
+[cisco]
+iosxe1.lab.example.com
+iosxe2.lab.example.com
+
+
+[cisco:vars]
+ansible_connection=ansible.netcommon.network_cli
+ansible_network_os=cisco.ios.ios
+ansible_user=student
+ansible_password=student
+
+# ansible_connection=ansible.builtin.ssh
+
+
+
+[juniper]
+junos1.lab.example.com
+junos2.lab.example.com
+
+[control]
+workstation.lab.example.com
+
+
+[combine:children]
+arista
+cisco
+
+[nxos]
+172.25.250.[2:20:4]
+# 192.168.[1:4].[5:8]
+# nxos[1:4].lab.example.com

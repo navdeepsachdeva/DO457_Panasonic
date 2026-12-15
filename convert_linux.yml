@@ -1,0 +1,19 @@
+- name: Convert Ad-Hoc to Playbook
+  hosts: aap.lab.example.com
+  gather_facts: false
+  tasks:
+
+    - name: Install httpd package
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Create/Modify a File in Managed Hosts
+      ansible.builtin.copy:
+        content: "Hello Mario Manager"
+        dest: /tmp/f1
+
+
+
+      # = ini format
+      # ansible.builtin.copy: content="Hello Mario" dest=/tmp/f1
