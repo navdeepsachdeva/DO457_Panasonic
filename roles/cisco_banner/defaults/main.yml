@@ -1,0 +1,6 @@
+---
+# defaults file for cisco_banner
+
+
+cisco_banner_type: login
+cisco_banner_text: "Text from Level 2 Folder"

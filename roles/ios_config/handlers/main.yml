@@ -1,0 +1,20 @@
+---
+# handlers file for ios_config
+
+
+- name: GE1 Config Changed
+  ansible.builtin.debug:
+    msg: "Success GigabitEthernet1 Config Changed"
+
+- name: GE2 Config Changed
+  ansible.builtin.debug:
+    msg: "Success GigabitEthernet2 Config Changed"
+
+- name: Save running configuration
+  cisco.ios.ios_config:
+    backup: true
+    backup_options:
+      filename: "{{ inventory_hostname }}.cfg"
+      dir_path: ./backups
+
+

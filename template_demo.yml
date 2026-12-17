@@ -1,0 +1,23 @@
+- name: Template Demo Playbook
+  hosts: iosxe1.lab.example.com
+  gather_facts: false
+  tasks:
+
+
+    - name: Create the facts folder
+      ansible.builtin.file:
+        path: "/home/student/panasonic/system_facts/"
+        state: directory
+        mode: '0755'
+      delegate_to: workstation.lab.example.com
+
+
+    - name: Collect Facts Manually
+      cisco.ios.ios_facts:
+        gather_subset: all
+        gather_network_resources: all
+
+    - name: Store Facts in File
+      ansible.builtin.template:
+        dest: ./system_facts/{{ inventory_hostname }}.html
+        src: templates/simple.j2

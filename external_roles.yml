@@ -1,0 +1,15 @@
+- name: Roles Demo
+  hosts: iosxe1*
+  gather_facts: false
+  roles:
+    - role: navdeepsachdeva.windows_iis
+    - role: cisco.catalystcenter.lan_automation
+
+
+  tasks:
+
+    - name: Import/Include Role Based on Condition
+      ansible.builtin.import_role:
+        name: cisco.catalystwan.health_checks
+        # name: Im0.cisco_upgrader
+      when: meme is not defined

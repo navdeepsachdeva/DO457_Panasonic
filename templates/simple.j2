@@ -1,0 +1,26 @@
+
+<html>
+<head><title>System Info</title></head>
+<body>
+
+Collecting Info for {{ inventory_hostname }} <br/>##
+
+API                   = {{ ansible_facts['net_api'] }}<br/>
+Hostname              = {{ ansible_facts['net_hostname'] }}<br/>
+Image                 = {{ ansible_facts['net_image']  }}<br/>
+IOS Type              = {{ ansible_facts['net_iostype']  }}<br/>
+Model                 = {{ ansible_facts['net_model']  }}<br/>
+Python                = {{ ansible_facts['net_python_version']  }}<br/>
+Serial No             = {{ ansible_facts['net_serialnum']  }}<br/>
+OS                    = {{ ansible_facts['net_system']  }}<br/>
+Net Version           = {{ ansible_facts['net_version']  }}<br/>
+IP Address            = {{ ansible_facts['net_all_ipv4_addresses'][0]  }}<br/>
+Free Memory           = {{ ansible_facts['net_filesystems_info']['bootflash:']['spacefree_kb']  }}<br/>
+Total Memory          = {{ ansible_facts['net_filesystems_info']['bootflash:']['spacetotal_kb']  }}<br/>
+LACP Priority         = {{ ansible_facts['network_resources']['lacp']['system']['priority']  }}<br/>
+Service Encryption    = {{ ansible_facts['network_resources']['service']['private_config_encryption']  }}<br/>
+Vlans                 = {{ ansible_facts['network_resources']['vlans']  }}<br/>
+
+
+</body>
+</html>

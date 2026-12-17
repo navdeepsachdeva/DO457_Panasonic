@@ -1,0 +1,43 @@
+- name: Template Demo Playbook
+  hosts: cisco,arista
+  gather_facts: false
+  vars_files:
+    - vars/outside_vars.yml
+  tasks:
+
+
+    - name: Create the facts folder
+      ansible.builtin.file:
+        path: "/home/student/panasonic/system_facts/"
+        state: directory
+        mode: '0755'
+      delegate_to: workstation.lab.example.com
+
+    - name: Run on Cisco Devices
+      block:
+        - name: Collect Facts Manually
+          cisco.ios.ios_facts:
+            gather_subset: all
+            gather_network_resources: all
+
+        - name: Store Facts in File
+          ansible.builtin.template:
+            dest: ./system_facts/info.html
+            src: templates/complex.j2
+      when: inventory_hostname in groups["cisco"]
+
+    - name: Command Generator Template Step 1
+      ansible.builtin.template:
+        dest: ./system_facts/commands_{{ inventory_hostname }}.txt
+        src: templates/commands_generator.j2
+      when: inventory_hostname == "iosxe1.lab.example.com"
+
+    - name: Run Commands Step 2
+      cisco.ios.ios_config:
+        src: ./system_facts/commands_{{ inventory_hostname }}.txt
+      when: inventory_hostname == "iosxe1.lab.example.com"
+
+    - name: Run Commands Combined Steps
+      cisco.ios.ios_config:
+        src: templates/commands_generator.j2
+      when: inventory_hostname == "iosxe1.lab.example.com"

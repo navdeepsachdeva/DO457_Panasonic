@@ -1,0 +1,18 @@
+- name: Survey Demo Playbook
+  hosts: iosxe1*
+  gather_facts: false
+
+  # vars_prompt is uncomptaible with GUI Ansible Controller
+  # vars_prompt:
+  #   - name: user_name
+  #     prompt: "Your Name Please?"
+  #     private: false
+
+  #   - name: fav_color
+  #     prompt: "Favourite Color Please?"
+  #     private: false
+
+  tasks:
+    - name: Outside Block Task 1
+      ansible.builtin.debug:
+        msg: "{{ user_name }} ++ {{ fav_color }}"

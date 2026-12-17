@@ -1,0 +1,37 @@
+- name: Register Demo Playbook
+  hosts: iosxe1.lab.example.com
+  gather_facts: false
+  tasks:
+    - name: Change Description for GE1
+      cisco.ios.ios_interfaces:
+        config:
+          - name: GigabitEthernet1
+            description: "Hello Class Day2 M&M"
+      register: captured
+
+    - name: Print the previpus task output
+      ansible.builtin.debug:
+        msg: "{{ captured }}"
+        verbosity: 3
+
+    - name: Save running configuration
+      when: captured.changed == true
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          filename: "{{ inventory_hostname }}.cfg"
+          dir_path: ./backups
+
+
+    - name: Gather IOS vlan
+      cisco.ios.ios_vlans:
+        state: gathered
+      register: vlans_bill
+
+
+    - name: Show the vlan data
+      ansible.builtin.debug:
+        var: vlans_bill.gathered
+        verbosity: 2
+
+        # var: vlans_bill

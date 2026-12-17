@@ -1,0 +1,7 @@
+- name: Check COntroller Manual Inventory Variables
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Just Print Value
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}  == {{ somevar }}

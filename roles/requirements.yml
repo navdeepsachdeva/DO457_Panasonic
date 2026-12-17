@@ -1,0 +1,7 @@
+
+roles:
+  - name: navdeepsachdeva.windows_iis
+  - name: Im0.cisco_upgrader
+  - name: geerlingguy.mysql
+    version: 6.4.0
+  - name: file:///home/student/Downloads/2.0.0.tar.gz

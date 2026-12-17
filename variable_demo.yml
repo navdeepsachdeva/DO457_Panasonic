@@ -1,0 +1,52 @@
+- name: Variable Demo Playbook
+  hosts: cisco,arista
+  gather_facts: false
+
+  # Bad Practise
+  # Play Vars Applicable to all Tasks
+  vars:
+    print_floor: "Level 12 Play vars"
+
+  # Level 13 Interactive Input
+  # Good for Dev Env not Prod
+  vars_prompt:
+    - name: print_floor
+      prompt: "Which floor you are right now ?"
+      private: false
+
+  vars_files:
+    - vars/outside_vars.yml
+  
+  roles:
+    - role: print
+
+  tasks:
+    - name: Vars in top-level variable
+      ansible.builtin.debug:
+        msg: "{{ vlan.hypervisors.name }} ++ {{ vlan['hypervisors']['name'] }}"
+
+    - name: Outside Block Task 1
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} ++ {{ print_floor }}"
+
+    - name: Block of Task
+      when: meme_var is not defined
+      block:
+        - name: Inside Block Task 2
+          ansible.builtin.debug:
+            msg: "{{ inventory_hostname }} ++ {{ print_floor }}"
+          vars:
+            print_floor: "Level 17 Task vars (for the task only)"
+
+        - name: Inside  Block Task 3
+          ansible.builtin.debug:
+            msg: "{{ inventory_hostname }} ++ {{ print_floor }}"
+      vars:
+        print_floor: "Level 16 Block vars (for tasks in block only)"
+
+    - name: Outside Block Task 4
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} ++ {{ print_floor }}"
+
+
+# ansible-navigator run variable_demo.yml --limit=iosxe1.lab.example.com --extra-vars 'print_floor="Level 22 God Level Global Scope"'

@@ -1,0 +1,51 @@
+- name: Facts Playbook
+  hosts: iosxe1.lab.example.com
+  gather_facts: false
+  # cisco.ios.ios_facts module
+  tasks:
+
+
+    - name: Create the facts folder
+      ansible.builtin.file:
+        path: "/home/student/panasonic/system_facts/"
+        state: directory
+        mode: '0755'
+      delegate_to: workstation.lab.example.com
+
+
+    - name: Collect Facts Manually
+      cisco.ios.ios_facts:
+        gather_subset: all
+        gather_network_resources: all
+
+    - name: Store Facts in File
+      ansible.builtin.copy:
+        dest: ./system_facts/{{ inventory_hostname }}.txt
+        content: |
+          API                   = {{ ansible_net_api }}
+          API                   = {{ ansible_facts.net_api }}
+          API                   = {{ ansible_facts['net_api'] }}
+          Hostname              = {{ ansible_facts['net_hostname'] }}
+          Image                 = {{ ansible_facts['net_image']  }}
+          IOS Type              = {{ ansible_facts['net_iostype']  }}
+          Model                 = {{ ansible_facts['net_model']  }}
+          Python                = {{ ansible_facts['net_python_version']  }}
+          Serial No             = {{ ansible_facts['net_serialnum']  }}
+          OS                    = {{ ansible_facts['net_system']  }}
+          Net Version           = {{ ansible_facts['net_version']  }}
+          IP Address            = {{ ansible_facts['net_all_ipv4_addresses'][0]  }}
+          Free Memory           = {{ ansible_facts['net_filesystems_info']['bootflash:']['spacefree_kb']  }}
+          Total Memory          = {{ ansible_facts['net_filesystems_info']['bootflash:']['spacetotal_kb']  }}
+          LACP Priority         = {{ ansible_facts['network_resources']['lacp']['system']['priority']  }}
+          Service Encryption    = {{ ansible_facts['network_resources']['service']['private_config_encryption']  }}
+          Vlans                 = {{ ansible_facts['network_resources']['vlans']  }}
+
+
+    - name: Configure the login banner
+      cisco.ios.ios_banner:
+        banner: login
+        state: present
+        text: "Morning Day 2 Bill"
+      when: ansible_facts['net_filesystems_info']['bootflash:']['spacefree_kb'] > 2800000.0
+
+

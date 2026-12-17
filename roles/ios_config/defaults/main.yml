@@ -1,0 +1,9 @@
+---
+# defaults file for ios_config
+
+
+
+ios_config_GE1_Name: GigabitEthernet1
+ios_config_GE2_Name: GigabitEthernet2
+ios_config_GE1_Desc: "GE1 Level 2 Defaults Folder"
+ios_config_GE2_Desc: "GE1 Level 2 Defaults Folder"

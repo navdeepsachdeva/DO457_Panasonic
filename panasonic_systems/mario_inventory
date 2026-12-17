@@ -1,0 +1,45 @@
+# INI Format for Inventory #
+
+
+aap.lab.example.com
+
+
+# Bad Practise
+
+[all:vars]
+print_floor="Level 3 Inventory file"
+
+
+
+[arista]
+arista1.lab.example.com
+arista2.lab.example.com
+
+[cisco]
+iosxe1.lab.example.com
+iosxe2.lab.example.com print_floor="Level 8 Inventory file IOSXE2 Only"
+172.25.250.20
+172.25.250.21
+
+
+
+[juniper]
+junos1.lab.example.com
+junos2.lab.example.com
+
+
+[juniper:vars]
+ansible_connection=local
+
+[control]
+workstation.lab.example.com
+
+
+# [combine:children]
+# arista
+# cisco
+
+# [nxos]
+# 172.25.250.[2:20:4]
+# 192.168.[1:4].[5:8]
+# nxos[1:4].lab.example.com

@@ -1,0 +1,70 @@
+- name: Variable Demo Playbook
+  hosts: iosxe1.lab.example.com
+  gather_facts: false
+
+  tasks:
+    - name: Outside Block Task 1
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} ++ {{ print_floor }}"
+
+    - name: Block of Task
+      when: meme_var is not defined
+      vars:
+        print_floor: "Level 16 Block vars (for tasks in block only)"
+      block:
+
+        - name: Configure the login banner
+          cisco.ios.ios_banner:
+            banner: login
+            state: present
+            text: "Morning Day 2 Bill"
+
+        - name: Change Description for GE1
+          cisco.ios.ios_interfaces:
+            config:
+              - name: GigabitEthernet1
+                description: "Hello Class Day2"
+
+        - name: Inside Block Task 2
+          ansible.builtin.debug:
+            msg: "{{ inventory_hostname }} ++ {{ print_floor }}"
+          vars:
+            print_floor: "Level 17 Task vars (for the task only)"
+
+        - name: Inside  Block Task 3
+          ansible.builtin.debug:
+            msg: "{{ inventory_hostname }} ++ {{ print_floor }}"
+      rescue:
+        - name: UNDO Everything
+          ansible.builtin.debug:
+            msg: "Mayday Mayday RollBack"
+
+        - name: UNDO login banner
+          cisco.ios.ios_banner:
+            banner: login
+            state: present
+            text: "Original Default Login Banner"
+
+        - name: UNDO Description for GE1
+          cisco.ios.ios_interfaces:
+            config:
+              - name: GigabitEthernet1
+                description: "Original Default Desc"
+
+      always:
+        - name: Inform Customer
+          ansible.builtin.debug:
+            msg: "Configuration Took Place"
+
+        - name: Save Current configuration
+          cisco.ios.ios_config:
+            backup: true
+            backup_options:
+              filename: "{{ inventory_hostname }}.cfg"
+              dir_path: ./backups
+
+
+    - name: Outside Block Task 4
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} ++ {{ print_floor }}"
+

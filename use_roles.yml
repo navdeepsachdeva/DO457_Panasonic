@@ -1,0 +1,26 @@
+- name: Roles Demo
+  hosts: iosxe1*
+  gather_facts: false
+  roles:
+    # - role: cisco_banner
+    - role: ios_config 
+      ios_config_GE1_Desc: "GE1 PLAY 1"
+      ios_config_GE2_Desc: "GE2 PLAY 2"
+
+
+  tasks:
+    - name: Extra Task
+      ansible.builtin.command: sleep 2
+      notify:
+        - Extra Handler
+
+    - name: Import/Include Role Based on Condition
+      ansible.builtin.import_role:
+        name: print
+      when: meme is not defined
+
+
+  handlers:
+    - name: Extra Handler
+      ansible.builtin.debug:
+        msg: "Extra Handler for Extra Tasks"

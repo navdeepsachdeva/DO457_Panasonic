@@ -1,0 +1,31 @@
+
+<html>
+<head><title>System Info</title></head>
+<body>
+
+
+
+{% for sys in groups["cisco"] %}
+
+Collecting Info for {{ hostvars[sys].inventory_hostname }} <br/>##
+
+API                   = {{ hostvars[sys]['ansible_facts']['net_api'] }}<br/>
+Hostname              = {{ hostvars[sys]['ansible_facts']['net_hostname'] }}<br/>
+Image                 = {{ hostvars[sys]['ansible_facts']['net_image']  }}<br/>
+IOS Type              = {{ hostvars[sys]['ansible_facts']['net_iostype']  }}<br/>
+Model                 = {{ hostvars[sys]['ansible_facts']['net_model']  }}<br/>
+Python                = {{ hostvars[sys]['ansible_facts']['net_python_version']  }}<br/>
+Serial No             = {{ hostvars[sys]['ansible_facts']['net_serialnum']  }}<br/>
+OS                    = {{ hostvars[sys]['ansible_facts']['net_system']  }}<br/>
+Net Version           = {{ hostvars[sys]['ansible_facts']['net_version']  }}<br/>
+IP Address            = {{ hostvars[sys]['ansible_facts']['net_all_ipv4_addresses'][0]  }}<br/>
+Free Memory           = {{ hostvars[sys]['ansible_facts']['net_filesystems_info']['bootflash:']['spacefree_kb']  }}<br/>
+Total Memory          = {{ hostvars[sys]['ansible_facts']['net_filesystems_info']['bootflash:']['spacetotal_kb']  }}<br/>
+LACP Priority         = {{ hostvars[sys]['ansible_facts']['network_resources']['lacp']['system']['priority']  }}<br/>
+Service Encryption    = {{ hostvars[sys]['ansible_facts']['network_resources']['service']['private_config_encryption']  }}<br/>
+Vlans                 = {{ hostvars[sys]['ansible_facts']['network_resources']['vlans']  }}<br/>
+
+{% endfor %}
+
+</body>
+</html>

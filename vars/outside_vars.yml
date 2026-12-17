@@ -1,0 +1,64 @@
+print_floor: "Level 14 Play vars_files"
+# MYSQL_USER: CHANGE_ME
+# MYSQL_PASSWORD: CHANGE_ME
+
+simple_list:
+  - GigabitEthernet1
+  - GigabitEthernet2
+
+
+complex_list:
+  - eth_name: GigabitEthernet1
+    eth_desc: "Desc for GigabitEthernet1"
+    port: 1
+  - eth_name: GigabitEthernet2
+    eth_desc: "Desc for GigabitEthernet2"
+    port: 2
+
+nic_dict:
+  GigabitEthernet1: "Dict for GigabitEthernet1"
+  GigabitEthernet2: "Dict for GigabitEthernet2"
+  # key: value
+
+
+vlan:
+  hypervisors:
+    name: physical-servers
+    mtu: 9000
+    id: 1000
+  vms:
+    name: virtual-servers
+    mtu: 1500
+    id: 2000
+  dmz:
+    name: dmz-servers
+    mtu: 1500
+    id: 3000
+
+actual_dns:
+  name_servers:
+    - 172.25.250.220
+    - 172.25.250.221
+    - 172.25.250.226
+  domain_list:
+    - lab.example.com
+
+
+intended_dns:
+  name_servers:
+    - 172.25.250.225
+    - 172.25.250.226
+  domain_list:
+    - lab.example.com
+
+
+cisco_name_servers:
+  - 172.25.250.220
+  - 172.25.250.221
+  - 172.25.250.222
+  - 172.25.250.223
+  - 172.25.250.224
+cisco_ntp_servers:
+  - 172.25.23.240
+  - 172.25.23.230
+  - 172.25.23.250

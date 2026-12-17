@@ -1,0 +1,78 @@
+- name: Cisco Playbook
+  hosts: iosxe1.lab.example.com
+  gather_facts: false
+  remote_user: student
+  become: false
+  # become_method: ansible.builtin.enable
+  tasks:
+    - name: Configure the login banner for {{ inventory_hostname }}
+      cisco.ios.ios_banner:
+        banner: login
+        state: present
+        text: "Morning Day 2 Bill"
+
+    - name: Save running configuration for {{ inventory_hostname }}
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          filename: "{{ inventory_hostname }}.cfg"
+          dir_path: ./backups
+
+
+- name: Arista Playbook
+  hosts: arista1.lab.example.com
+  gather_facts: false
+  remote_user: student
+  become: true
+  become_method: ansible.builtin.enable
+
+  tasks:
+    - name: Configure the login banner for {{ inventory_hostname }}
+      arista.eos.eos_banner:
+        banner: login
+        state: present
+        text: "Morning Day 2 Bill"
+
+    - name: Save running configuration for {{ inventory_hostname }}
+      arista.eos.eos_config:
+        backup: true
+        backup_options:
+          filename: "{{ inventory_hostname }}.cfg"
+          dir_path: ./backups
+
+
+- name: Linux Playbook
+  hosts: aap.lab.example.com
+  gather_facts: false
+  remote_user: devops
+  become: true
+  become_method: ansible.builtin.sudo
+  tasks:
+
+    - name: Install httpd package
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Create/Modify a File 1 in Managed Hosts
+      ansible.builtin.copy:
+        dest: /tmp/f1
+        content: The Ansible extension for VS Code provides autocompletion and inline documentation when writing playbooks. As you type a module name or its parameters
+
+    - name: Create/Modify a File 2 in Managed Hosts
+      ansible.builtin.copy:
+        dest: /tmp/f2
+        content: >
+          The Ansible extension for VS Code
+          provides autocompletion and inline documentation
+          when writing playbooks.
+          As you type a module name or its parameters
+
+    - name: Create/Modify a File 3 in Managed Hosts
+      ansible.builtin.copy:
+        dest: /tmp/f3
+        content: |
+          The Ansible extension for VS Code
+          provides autocompletion and inline documentation
+          when writing playbooks.
+          As you type a module name or its parameters

@@ -1,0 +1,85 @@
+- name: Loop Demo Playbook
+  hosts: iosxe1.lab.example.com
+  gather_facts: false
+  vars:
+    operating_systems:
+      - junos
+      - eos
+      - ios
+  vars_files:
+    - vars/outside_vars.yml
+  tasks:
+    - name: Change Description for GE1
+      cisco.ios.ios_interfaces:
+        config:
+          - name: "{{ item.eth_name }}"
+            description: "{{ item['eth_desc'] }}"
+      loop: "{{ complex_list }}"
+
+
+    # - name: Change Description for GE2
+    #   cisco.ios.ios_interfaces:
+    #     config:
+    #       - name: GigabitEthernet2
+    #         description: "Hello Hassan Day 2"
+
+
+    # Ansible 2.5 loop was introduced
+    #
+    - name: Print loop for Simple List
+      ansible.builtin.debug:
+        msg: "{{ item }}"
+      loop: "{{ simple_list }}"
+      # with_list: "{{ simple_list }}"
+
+    - name: Print loop for Complex List
+      ansible.builtin.debug:
+        msg: "{{ item.eth_name }}  == {{ item['eth_desc'] }} // {{ item['port']}}"
+      loop: "{{ complex_list }}"
+      # with_items: "{{ complex_list }}"
+
+    - name: Print loop for Dictionary
+      ansible.builtin.debug:
+        msg: "{{ item['key'] }} ++ {{ item['value'] }}"
+      loop: "{{ nic_dict | dict2items }}"
+      # with_dict: "{{ nic_dict }}"
+
+    - name: Print loop for Sequence
+      ansible.builtin.debug:
+        msg: "{{ item }}"
+      with_sequence: start=0  end=5 format=GigabitEthernet%x
+
+    - name: Gather IOS vlan
+      cisco.ios.ios_vlans:
+        state: gathered
+      register: vlans_bill
+
+
+    - name: Show the vlan data
+      ansible.builtin.debug:
+        msg: >
+          {{ item['name'] }} ++
+          {{ item['vlan_id'] }} ++
+          {{ item['state'] }} ++
+          {{ item['shutdown'] }}
+      loop: "{{ vlans_bill.gathered }}"
+      when: item['vlan_id'] > 1000
+
+    - name: Collect Facts Manually
+      cisco.ios.ios_facts:
+        gather_subset: all
+        gather_network_resources: all
+
+
+    - name: Configure the login banner
+      cisco.ios.ios_banner:
+        banner: login
+        state: present
+        text: "Morning Day 2 MEME"
+      when:
+        - ansible_facts['net_filesystems_info']['bootflash:']['spacefree_kb'] > 2800000.0
+        - meme is defined or ansible_facts['net_api'] == "cliconf"
+        - ansible_facts['net_system'] in operating_systems
+      # when: ansible_facts['net_filesystems_info']['bootflash:']['spacefree_kb'] > 2800000.0 and meme is defined
+      # list of conditions is and operator
+

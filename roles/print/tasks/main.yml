@@ -1,0 +1,6 @@
+---
+# tasks file for print
+
+- name: Print Variable in Role
+  ansible.builtin.debug:
+    msg: "{{ inventory_hostname }} = {{ print_floor }}"
